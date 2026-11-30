@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SWASTHYAVANI – Voice Health Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>
+            🩺 SWASTHYAVANI <span>(స్వాస్థ్యవాణి)</span>
+        </h1>
+        <p id="tagline">మీ ఆరోగ్య సమస్యను మీ భాషలో చెప్పండి</p>
+        <div class="toolbar">
+            <span>● Python Guidance Engine Ready</span>
+            <select id="language" aria-label="Language">
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+    <main>
+        <section class="card">
+            <h2 id="heading">1. మీ ఆరోగ్య సమస్య చెప్పండి (Speak Symptoms)</h2>
+            <button id="mic">🎙️ Tap & Speak</button>
+            <p id="micStatus" class="muted"></p>
+            <textarea id="symptoms" rows="3" maxlength="1200"
+                placeholder="ఉదా: నాకు జ్వరం మరియు తలనొప్పి ఉంది."></textarea>
+            <h3 id="severityHeading">2. మీకు లక్షణాలు ఎంత తీవ్రంగా ఉన్నాయి?</h3>
+            <p id="hint" class="muted">మీరు అనుభవిస్తున్న స్థాయిని ఎంచుకోండి. ఇది వైద్య నిర్ధారణ కాదు.</p>
+            <div class="levels">
+                <button class="level selected" data-level="low">
+                    తక్కువ<br>
+                    <small>Low</small>
+                </button>
+                <button class="level" data-level="medium">
+                    మధ్యస్థం<br>
+                    <small>Medium</small>
+                </button>
+                <button class="level" data-level="high">
+                    ఎక్కువ<br>
+                    <small>High</small>
+                </button>
+                <button class="level" data-level="emergency">
+                    అత్యవసరం<br>
+                    <small>Emergency</small>
+                </button>
+            </div>
+            <button id="submit">సురక్షిత మార్గదర్శకం పొందండి</button>
+            <p id="error" class="error"></p>
+        </section>
+
+<section class="card prescription">
+
+    <h2>2. డాక్టర్ ప్రిస్క్రిప్షన్ చదవండి (Upload Prescription)</h2>
+
+    <p>
+        డాక్టర్ ఇచ్చిన Prescription Image లేదా PDF ఎంచుకోండి.
+    </p>
+
+    <label for="prescriptionFile" class="uploadButton">
+        📷 Choose Prescription Image / PDF
+    </label>
+
+    <input
+        type="file"
+        id="prescriptionFile"
+        accept="image/jpeg,image/png,image/webp,application/pdf"
+        hidden
+    >
+
+    <p id="fileName"></p>
+
+    <div id="prescriptionPreview" hidden>
+        <img id="previewImage" alt="Prescription preview" hidden>
+
+        <iframe
+            id="previewPDF"
+            title="Prescription PDF preview"
+            hidden
+        ></iframe>
+
+        <button type="button" id="removePrescription">
+            Remove File
+        </button>
+    </div>
+
+    <p class="uploadNotice">
+        ఇది ప్రివ్యూ కోసం మాత్రమే. మందుల పేర్లు లేదా
+        డోసులను AI స్వయంగా సూచించదు.
+        డాక్టర్ సూచనలనే అనుసరించండి.
+    </p>
+
+</section>
+
+        <section id="result" class="card" hidden>
+            <h2 id="resultTitle"></h2>
+            <p id="message"></p>
+            <p id="disclaimer" class="notice"></p>
+            <button id="speak">🔊 Read aloud</button>
+        </section>
+        <section class="card notice">
+            <b>⚠️ ముఖ్యమైన భద్రతా సమాచారం</b>
+            <p>ఛాతినొప్పి, శ్వాస తీసుకోవడంలో ఇబ్బంది, స్పృహ కోల్పోవడం, మూర్ఛ లేదా తీవ్రమైన రక్తస్రావం ఉంటే వెంటనే
+                అత్యవసర వైద్య సహాయం పొందండి. భారతదేశంలో 112కు కాల్ చేయవచ్చు.</p>
+        </section>
+        <footer>Hackathon prototype • Not a medical diagnosis</footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+</body>
+
+</html>
